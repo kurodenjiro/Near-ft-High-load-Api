@@ -1,0 +1,29 @@
+version: "3.9"
+services:
+  api:
+    build: .
+    command: ["node", "dist/server_redis.js"]
+    environment:
+      PORT: 8000
+      RPC_URL: ${RPC_URL}
+      NETWORK_ID: ${NETWORK_ID}
+      OWNER_ACCOUNT_ID: ${OWNER_ACCOUNT_ID}
+      OWNER_PRIVATE_KEYS_JSON: ${OWNER_PRIVATE_KEYS_JSON}
+      DEFAULT_BATCH_SIZE: ${DEFAULT_BATCH_SIZE:-10}
+      BATCH_WINDOW_MS: ${BATCH_WINDOW_MS:-50}
+      MAX_INFLIGHT_TX_PER_KEY: ${MAX_INFLIGHT_TX_PER_KEY:-4}
+      MAX_RPS_PER_KEY: ${MAX_RPS_PER_KEY:-20}
+      AUTO_STORAGE_DEPOSIT: ${AUTO_STORAGE_DEPOSIT:-true}
+      STORAGE_DEPOSIT: ${STORAGE_DEPOSIT:-1250000000000000000000}
+      REDIS_URL: redis://redis:6379
+      IDEMPOTENCY_TTL_SEC: ${IDEMPOTENCY_TTL_SEC:-3600}
+    ports: ["8000:8000"]
+    depends_on: [redis]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports: ["9090:9090"]

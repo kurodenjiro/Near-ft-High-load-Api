@@ -1,0 +1,27 @@
+{
+  "name": "near-ft-highload-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "dev:redis": "tsx src/server_redis.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "start:redis": "node dist/server_redis.js",
+    "bench:sandbox": "k6 run bench/k6-transfer-100rps.js"
+  },
+  "dependencies": {
+    "fastify": "^4.28.1",
+    "pino-pretty": "^11.2.2",
+    "near-api-js": "^3.0.4",
+    "nanoid": "^5.0.7",
+    "ioredis": "^5.4.1",
+    "prom-client": "^15.1.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.5.4"
+  }
+}
